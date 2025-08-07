@@ -1,0 +1,231 @@
+model Place {
+    id    String @id @default(auto()) @map("_id") @db.ObjectId
+    views Int    @default(1)
+
+    placeName String
+    placeDesc String // html document
+
+    // ** Category and type
+    category  Categories[] @default([]) // Enum for category
+    placeType PlaceType[]  @default([]) // Enum for place type
+
+    // ** Highlights (checklist options)
+    highlights Highlights[]
+
+    // ** Menu section
+    menuName   String
+    menuPrice  Float
+    menuType   String
+    menuDesc   String?
+    itemImages String
+
+    // ** Location information
+    country      String
+    city         String
+    timeZone     String
+    placeAddress String
+
+    // ** pricing
+    price        String
+    durationType String
+    type         String
+
+    // ** contact information
+    email        String
+    phoneNumber1 String
+    phoneNumber2 String
+    websiteUrl   String
+
+    // ** social networks
+    facebook  String
+    instagram String
+    twitter   String
+
+    // ** Opening hours
+    openingHours OpeningHour[]
+
+    // ** Media
+    featuredImage String // featured images
+    galleryImages String[] // Gallery
+
+    countryImage String @default("")
+    cityImage    String @default("")
+
+    // ** For Full text search
+    searchText String
+
+    // ** video link
+    videoLink String?
+
+    // ** video link
+    wishlists WishList[]
+
+    // ** Review
+    reviews Review[]
+
+    // ** FAQ section
+    faqs FAQ[]
+
+    // ** mark this as featured
+    markThisAsFeatured Boolean
+
+    // ** admin approval status
+    adminApproval AdminApprovalStatus @default(WAITING_FOR_APPROVAL)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // ** User `relation`
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId String @unique @db.ObjectId
+
+    // ** Single field indexes
+    //@@index([searchText])
+    @@index([country])
+    @@index([city])
+    //@@index([category])
+    //@@index([placeType])
+    // ** compound index for prefix query `city + category +  placeType` | `city + category` | `category + placeType`
+    // ** Compound indexes (optimized for common queries)
+    @@index([country, city, category, placeType]) // "Restaurants in Dubai"
+    @@index([markThisAsFeatured, city]) // "Featured places in Riyadh"
+    // ** Mapping the collection name
+    @@map("place")
+}
+
+// ** Opening hour model (embedded)
+model OpeningHour {
+    id        String  @id @default(auto()) @map("_id") @db.ObjectId
+    dayName   DayName
+    startTime String
+    endTime   String
+    isClosed  Boolean @default(false)
+
+    // ** Place `relation`
+    place   Place  @relation(fields: [placeId], references: [id], onDelete: Cascade)
+    placeId String @db.ObjectId
+
+    // ** indexes for opening hours queries
+    @@index([placeId])
+    @@index([dayName])
+    @@index([isClosed])
+    @@index([placeId, dayName])
+    @@index([dayName, startTime, endTime])
+    // ** mapping collection name
+    @@map("opening-hour")
+}
+
+// ** FAQ model (embedded)
+model FAQ {
+    id       String @id @default(auto()) @map("_id") @db.ObjectId
+    place    Place  @relation(fields: [placeId], references: [id], onDelete: Cascade)
+    placeId  String @db.ObjectId
+    question String
+    answer   String
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("faq")
+}
+
+// ** Review model
+model Review {
+    id            String @id @default(auto()) @map("_id") @db.ObjectId
+    comment       String
+    service       Float  @default(0)
+    valueForMoney Float  @default(0)
+    location      Float  @default(0)
+    cleanliness   Float  @default(0)
+
+    reviewImages String[] @default([])
+
+    // ** User `place`
+    place   Place  @relation(fields: [placeId], references: [id])
+    placeId String @db.ObjectId
+
+    // ** User `relation`
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId String @db.ObjectId
+
+    // ** Comment Reply
+    CommentReply CommentReply[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("reviews")
+}
+
+// ** Comment Reply model
+model CommentReply {
+    id    String @id @default(auto()) @map("_id") @db.ObjectId
+    reply String
+
+    // ** User `relation`
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId String @unique @db.ObjectId
+
+    // ** Review `relation`
+    review   Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+    reviewId String @unique @db.ObjectId
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("reply")
+}
+
+// ** Enum for fixed value
+enum AdminApprovalStatus {
+    WAITING_FOR_APPROVAL
+    HOLD
+    APPROVED
+    REJECT
+}
+
+enum Highlights {
+    AIR_CONDITION
+    CAR_PARKING
+    COCKTAILS
+    CREDIT_CARDS
+    NON_SMOKING
+    RESERVATIONS
+    WIFI
+    SWIMMING_POOL
+}
+
+enum DayName {
+    MONDAY
+    TUESDAY
+    WEDNESDAY
+    THURSDAY
+    FRIDAY
+    SATURDAY
+    SUNDAY
+}
+
+enum Categories {
+    THINGS_TO_DO
+    FOOD_DRINK
+    SHOPPING
+    STAY
+}
+
+enum PlaceType {
+    ACTIVITY
+    APARTMENT
+    BAKERIES
+    BARS
+    COFFEE_SHOP
+    CULTURE
+    HOSTEL
+    HOTEL
+    LUXURY
+    MARKET
+    MUSEUM
+    PARK
+    RESTAURANTS
+    SIGHT
+    TEMPLE
+}

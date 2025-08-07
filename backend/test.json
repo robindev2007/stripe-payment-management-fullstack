@@ -1,0 +1,82 @@
+{
+  "placeName": "Sunny Beach Resort",
+  "placeDesc": "<p>A beautiful beachfront resort with luxury amenities.</p>",
+  "category": "FOOD_DRINK",
+  "placeType": "BAKERIES",
+  "highlights": ["AIR_CONDITIONER", "CAR_PARKING", "NON_SMOKING"],
+  "menuName": "Lunch Special",
+  "menuPrice": 29.99,
+  "menuType": "Meal",
+  "menuDesc": "Grilled fish with seasonal vegetables",
+  "city": "NEW_YORK",
+  "timeZone": "America/New_York",
+  "placeAddress": "123 Ocean Drive, Miami, FL",
+  "price": 199.99,
+  "durationType": "Per Night",
+  "type": "Accommodation",
+  "email": "contact@sunnybeachresort.com",
+  "phoneNumber1": "+1-305-123-4567",
+  "phoneNumber2": "+1-305-987-6543",
+  "websiteUrl": "https://sunnybeachresort.com",
+  "facebook": "https://facebook.com/sunnybeachresort",
+  "instagram": "https://instagram.com/sunnybeachresort",
+  "twitter": "https://twitter.com/sunnybeachresort",
+  "videoLink": "https://www.youtube.com/watch?v=examplevideo",
+  "markThisAsFeatured": true,
+
+  "adminApproval": "WAITING_FOR_APPROVAL",
+  "openingHours": [
+    {
+      "dayName": "MONDAY",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "isClosed": false
+    },
+    {
+      "dayName": "TUESDAY",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "isClosed": false
+    },
+    {
+      "dayName": "WEDNESDAY",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "isClosed": false
+    },
+    {
+      "dayName": "THURSDAY",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "isClosed": false
+    },
+    {
+      "dayName": "FRIDAY",
+      "startTime": "09:00",
+      "endTime": "20:00",
+      "isClosed": false
+    },
+    {
+      "dayName": "SATURDAY",
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "isClosed": false
+    },
+    {
+      "dayName": "SUNDAY",
+      "startTime": "10:00",
+      "endTime": "14:00",
+      "isClosed": true
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the check-in and check-out times?",
+      "answer": "Check-in is at 3:00 PM, and check-out is at 11:00 AM."
+    },
+    {
+      "question": "Is breakfast included?",
+      "answer": "Yes, a complimentary breakfast buffet is included."
+    }
+  ]
+}

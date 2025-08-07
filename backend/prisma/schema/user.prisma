@@ -1,0 +1,97 @@
+enum UserRole {
+    SUPER_ADMIN
+    ADMIN
+    USER // Default role for all guest - CAN'T CREATE PLACE
+    OWNER // Owner of the place - CAN CREATE PLACE
+}
+
+enum GENDER {
+    FEMALE
+    MALE
+    OTHERS
+}
+
+model User {
+    id                    String   @id @default(auto()) @map("_id") @db.ObjectId
+    firstName             String
+    lastName              String   @default("")
+    companyName           String   @default("")
+    email                 String   @unique
+    password              String
+    userImage             String   @default("")
+    lastPasswordChangedAt DateTime @default(now())
+    isVerified            Boolean  @default(false)
+    role                  UserRole @default(USER)
+
+    mobileNumber String @default("")
+    faxNumber    String @default("")
+    skype        String @default("")
+    facebookURL  String @default("")
+    twitterURL   String @default("")
+    instagramURL String @default("")
+    youtubeURL   String @default("")
+    pinterestURL String @default("")
+    linkedinURL  String @default("")
+    websiteURL   String @default("")
+    gender       String @default("")
+
+    // ** user given review
+    review Review[]
+    reply  CommentReply[]
+
+    // ** user given review
+    place Place[]
+
+    // ** wishlist of user
+    wishList WishList[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    OTP OTP?
+
+    subscriptions Subscription[]
+
+    stripeCustomerId String
+
+    @@map("users")
+}
+
+model OTP {
+    id        String   @id @default(auto()) @map("_id") @db.ObjectId
+    email     String   @unique
+    otp       Int
+    otpToken  String
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // ** Relations
+    userId String @unique @db.ObjectId
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("otp")
+}
+
+// model UserProfile {
+//     id           String @id @default(auto()) @map("_id") @db.ObjectId
+//     mobileNumber String @default("")
+//     faxNumber    String @default("")
+//     skype        String @default("")
+//     facebookURL  String @default("")
+//     twitterURL   String @default("")
+//     instagramURL String @default("")
+//     youtubeURL   String @default("")
+//     pinterestURL String @default("")
+//     linkedinURL  String @default("")
+//     websiteURL   String @default("")
+//     gender       String @default("")
+
+//     // ** Relation to User ~ 1-to-1
+//     userId String @unique @db.ObjectId
+//     user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+//     createdAt DateTime @default(now())
+//     updatedAt DateTime @updatedAt
+
+//     @@map("user-profile")
+// }

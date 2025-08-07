@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model ContactUs {
+  id        String @id @default(auto()) @map("_id") @db.ObjectId
+  firstName String
+  lastName  String
+  subject   String
+  email     String
+  phone     String
+  message   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contact-us")
+}
+
+model WishList {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  // ** User `relation`
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique @db.ObjectId
+
+  // ** Place `relation`
+  place   Place  @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  placeId String @unique @db.ObjectId
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("wish-lists")
+}
+
+model Career {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  heading     String
+  slug        String @unique
+  subHeading  String
+  applyLink   String
+  description String
+  thumbnail   String @default("")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("careers")
+}
